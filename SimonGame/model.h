@@ -19,8 +19,18 @@ private:
     int buttonCount;
     vector<int> inputSequence;
 
-    // validateInputSequence (returns a boolean, whether the input sequence is == currentSequence)
-    // generateSequence (generates the random sequence using rand % buttonCount, for each value 0-99)
+    /**
+     * @brief validateInputSequence checks the input sequence from the user against the established sequence.
+     * @return whether or not the user's input sequence is valid (true if valid, false if otherwise)
+     */
+    bool validateInputSequence();
+    /**
+     * @brief generateSequence generates a sequence of integers starting with 0s and 1s (for
+     *        two buttons). Each integer corresponds to a button (red or blue) on the view.
+     * @return the sequence of integers that correspond to which button should light up.
+     */
+    vector<int> generateSequence();
+
 
 public:
     explicit Model(QObject *parent = nullptr);
