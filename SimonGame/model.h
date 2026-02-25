@@ -17,26 +17,43 @@ private:
     vector<int> sequence;
     int progress;
     int buttonCount;
+    vector<int> inputSequence;
+
+    // validateInputSequence (returns a boolean, whether the input sequence is == currentSequence)
+    // generateSequence (generates the random sequence using rand % buttonCount, for each value 0-99)
 
 public:
     explicit Model(QObject *parent = nullptr);
+
+public slots:
+    /**
+     * @brief gameBegins Sets the random sequence vector,
+     *        and signals to the view to start the game and display the sequence
+     */
+    void gameBegins();
+
+    /**
+     * @brief addInput receives button pressed, and updates the input vector accordingly
+     * @param buttonValue the integer value corresponding to the button pressed
+     */
+    void addInput(int buttonValue);
 
 signals:
     /**
      * @brief startGame is emitted everytime the game starts
      * @param sequence the sequence for this game
      */
-    void startGame(std::vector<int> sequence);
+    void gameStarted(std::vector<int> sequence);
 
     /**
      * @brief hasWon is emitted when the player wins the game
      */
-    void hasWon();
+    void playerWon();
 
     /**
      * @brief hasLost is emitted when the player loses the game
      */
-    void hasLost();
+    void playerLost();
 
     /**
      * @brief progressChanged is emmited when the progress changes
