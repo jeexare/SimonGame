@@ -6,6 +6,7 @@ MainWindow::MainWindow(Model* model, QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    // timerId = startTimer(1000);
 
     // From View to Model
     connect(ui->button0,
@@ -43,6 +44,7 @@ MainWindow::MainWindow(Model* model, QWidget *parent)
 
 MainWindow::~MainWindow()
 {
+    // killTimer(timerId);
     delete ui;
 }
 
@@ -55,21 +57,63 @@ void MainWindow::startGame(vector<int> sequence)
 {
     ui->startButton->setEnabled(false);
     viewSequence = sequence;
+    qDebug() << viewSequence;
 }
 
 void MainWindow::displaySequence()
 {
     int progress = ui->progressBar->value();
-    for (int i = 0; i < progress; i++)
+    // QTimer *timer = new QTimer(this);
+
+    // connect(timer, SIGNAL(timeout()), this, SLOT(highlightButton0()));
+    // connect(timer, SIGNAL(timeout()), this, SLOT(highlightButton1()));
+
+    qDebug() << "Running displaySequence";
+    qDebug() << "Progress: " << progress;
+
+    for (int i = 0; i < 15 + 1; i++)
     {
-        if (viewSequence[i] == 0)
+        if (viewSequence.at(i) == 0)
         {
-            ui->button0->setEnabled(true);
-            ui->button0->setEnabled(false);
+            qDebug() << "viewSequence[i] == 0";
+            highlightButton(0); // Add speed parameter
+            // Find a way to pause code so it doesn't run everything at the same time
         } else
         {
-            ui->button1->setEnabled(true);
-            ui->button1->setEnabled(false);
+            qDebug() << "viewSequence[i] == 1";
+            highlightButton(1);
         }
     }
+
+    QTimer::singleShot((progress + 1) * 1010, this, [this]() {
+        ui->button0->setEnabled(true);
+        ui->button1->setEnabled(true);
+    });
 }
+
+
+void MainWindow::highlightButton(int buttonValue)
+{
+    if (buttonValue == 0)
+    {
+        QString styleSheet0 = ui->button0->styleSheet();
+        ui->button0->setStyleSheet("QPushButton#button0:disabled {background-color: rgb(255, 255, 255);}");
+
+        QTimer::singleShot(1000, this, [this]() {
+            ui->button0->setStyleSheet("");
+        });
+    } else if (buttonValue == 1)
+    {
+        QString styleSheet1 = ui->button1->styleSheet();
+        ui->button1->setStyleSheet("QPushButton#button1:disabled {background-color: rgb(255, 255, 255);}");
+
+        QTimer::singleShot(1000, this, [this]() {
+            ui->button1->setStyleSheet("");
+        });
+    }
+}
+
+// void MainWindow::timerEvent(QTimerEvent *event)
+// {
+
+// }

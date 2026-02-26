@@ -3,6 +3,8 @@
 
 #include <QMainWindow>
 #include "model.h"
+#include <QTimer>
+#include <QDebug>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -28,5 +30,7 @@ public slots:
 private:
     Ui::MainWindow *ui;
     vector<int> viewSequence;
+
+    void highlightButton(int buttonValue);
 };
 #endif // MAINWINDOW_H

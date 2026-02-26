@@ -16,6 +16,23 @@
   <property name="windowTitle">
    <string>MainWindow</string>
   </property>
+  <property name="styleSheet">
+   <string notr="true">QPushButton#button0 { background-color:rgb(255, 0, 0); }
+
+QPushButton#button0:hover { background-color:rgb(255, 226, 226); }
+
+QPushButton#button0:pressed { background-color:rgb(255, 74, 92); }
+
+QPushButton#button0:disabled { background-color:rgb(85, 0, 1) }
+
+QPushButton#button1 {background-color:rgb(32, 36, 255); }
+
+QPushButton#button1:hover { background-color:rgb(103, 106, 255); }
+
+QPushButton#button1:pressed { background-color:rgb(74, 107, 255); }
+
+QPushButton#button1:disabled { background-color:rgb(0, 8, 76); }</string>
+  </property>
   <widget class="QWidget" name="centralwidget">
    <widget class="QPushButton" name="button0">
     <property name="enabled">
@@ -30,13 +47,7 @@
      </rect>
     </property>
     <property name="styleSheet">
-     <string notr="true">QPushButton#button0 { background-color:rgb(255, 0, 0); }
-
-QPushButton#button0:hover { background-color:rgb(255, 226, 226); }
-
-QPushButton#button0:pressed { background-color:rgb(255, 74, 92); }
-
-QPushButton#button0:disabled { background-color:rgb(85, 0, 1) }</string>
+     <string notr="true"/>
     </property>
     <property name="text">
      <string/>
@@ -81,13 +92,7 @@ QPushButton#button0:disabled { background-color:rgb(85, 0, 1) }</string>
      </rect>
     </property>
     <property name="styleSheet">
-     <string notr="true">QPushButton#button1 {background-color:rgb(32, 36, 255); }
-
-QPushButton#button1:hover { background-color:rgb(103, 106, 255); }
-
-QPushButton#button1:pressed { background-color:rgb(74, 107, 255); }
-
-QPushButton#button1:disabled { background-color:rgb(0, 8, 76); }</string>
+     <string notr="true"/>
     </property>
     <property name="text">
      <string/>
