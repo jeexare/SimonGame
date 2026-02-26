@@ -26,7 +26,7 @@ private:
     bool isPlaying;
     bool wonGame;
     bool lostGame;
-    bool isPlayerTurn;
+    // bool isPlayerTurn; Check if we need later TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
 
     int progress;
     int buttonCount;
@@ -92,10 +92,10 @@ signals:
      */
     void playSequence();
 
-    /**
-     * @brief playersTurn emitted when it's player's turn
-     */
-    void playersTurn();
+    // /**
+    //  * @brief playersTurn emitted when it's player's turn
+    //  */
+    // void playersTurn(); Check if needed TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
 };
 
 #endif // MODEL_H
