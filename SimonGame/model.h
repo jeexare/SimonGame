@@ -5,6 +5,19 @@
 #include <vector>
 using std::vector;
 
+/**
+ * @brief The Model class
+ * This class handles the backend logic for the Simon game.
+ * It handles the state of the game, the data for the progress,
+ * user input sequence, and the generation of a sequence.
+ *
+ * Uses integers to correspond to the buttons on the UI,
+ * as well as boolean variables to keep track of the game's status.
+ *
+ * @authors Gabriela Rubio and Adlyn Holmes
+ * @date 2/25/2026 TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+ * Assignment 6: Simon Game
+ */
 class Model : public QObject
 {
     Q_OBJECT
@@ -14,10 +27,13 @@ private:
     bool wonGame;
     bool lostGame;
     bool isPlayerTurn;
-    vector<int> sequence;
+
     int progress;
     int buttonCount;
+
+    vector<int> sequence;
     vector<int> inputSequence;
+
 
     /**
      * @brief validateInputSequence checks the input sequence from the user against the established sequence.
@@ -29,7 +45,7 @@ private:
      *        two buttons). Each integer corresponds to a button (red or blue) on the view.
      * @return the sequence of integers that correspond to which button should light up.
      */
-    vector<int> generateSequence();
+    void generateSequence();
 
 
 public:
