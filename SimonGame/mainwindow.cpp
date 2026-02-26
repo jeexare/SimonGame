@@ -71,8 +71,10 @@ void MainWindow::displaySequence()
     qDebug() << "Running displaySequence";
     qDebug() << "Progress: " << progress;
 
-    for (int i = 0; i < 15 + 1; i++)
+    for (int i = 0; i < progress + 1; i++)
     {
+        // Add a singleshot that wraps the if-statement
+        // the time increases with progress, to delay the buttons highlighting
         if (viewSequence.at(i) == 0)
         {
             qDebug() << "viewSequence[i] == 0";
