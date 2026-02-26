@@ -28,6 +28,17 @@ MainWindow::MainWindow(Model* model, QWidget *parent)
             this,
             &MainWindow::changeProgressBar);
 
+    connect(model,
+            &Model::gameStarted,
+            this,
+            [this](vector<int> sequence){ this->startGame(sequence);});
+
+    connect(model,
+            &Model::playSequence,
+            this,
+            &MainWindow::displaySequence);
+
+
 }
 
 MainWindow::~MainWindow()
@@ -40,3 +51,25 @@ void MainWindow::changeProgressBar(int progress)
     ui->progressBar->valueChanged(progress);
 }
 
+void MainWindow::startGame(vector<int> sequence)
+{
+    ui->startButton->setEnabled(false);
+    viewSequence = sequence;
+}
+
+void MainWindow::displaySequence()
+{
+    int progress = ui->progressBar->value();
+    for (int i = 0; i < progress; i++)
+    {
+        if (viewSequence[i] == 0)
+        {
+            ui->button0->setEnabled(true);
+            ui->button0->setEnabled(false);
+        } else
+        {
+            ui->button1->setEnabled(true);
+            ui->button1->setEnabled(false);
+        }
+    }
+}
