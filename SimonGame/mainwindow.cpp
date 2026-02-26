@@ -11,12 +11,11 @@ MainWindow::MainWindow(Model* model, QWidget *parent)
     connect(ui->button0,
             &QPushButton::clicked,
             model,
-            &Model::addInput);
-
+            [model](){ model->addInput(0); });
     connect(ui->button1,
             &QPushButton::clicked,
             model,
-            &Model::addInput);
+            [model](){ model->addInput(1); });
 
     connect(ui->startButton,
             &QPushButton::clicked,
