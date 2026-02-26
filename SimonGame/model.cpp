@@ -39,7 +39,7 @@ void Model::generateSequence() {
 }
 
 void Model::gameBegins() {
-    sequence = generateSequence();
+    generateSequence();
     emit gameStarted(sequence);
     isPlaying = true;
     emit playSequence();
