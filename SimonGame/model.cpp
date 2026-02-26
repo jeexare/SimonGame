@@ -10,7 +10,7 @@ using std::rand;
 Model::Model(QObject *parent)
     : QObject{parent}
 {
-    isPlaying = wonGame = lostGame = isPlayerTurn = false;
+    isPlaying = wonGame = lostGame = false;
 
     progress = 0; // percentage completion of the game
     buttonCount = 2; // number of buttons on the UI
