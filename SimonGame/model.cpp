@@ -1,6 +1,5 @@
 #include "model.h"
 
-
 using std::rand;
 
 /**
@@ -21,9 +20,11 @@ Model::Model(QObject *parent)
     inputSequence = {};
 }
 
-bool Model::validateInputSequence() {
+bool Model::validateInputSequence()
+{
     for (int i = 0; i < progress; i++)
-        if (sequence[i] != inputSequence[i]) {
+        if (sequence[i] != inputSequence[i])
+        {
             inputSequence.clear();
             return false;
         }
@@ -32,38 +33,47 @@ bool Model::validateInputSequence() {
     return true;
 }
 
-void Model::generateSequence() {
+void Model::generateSequence()
+{
     int randomNumber;
-    for (int i = 0; i < 100; i++) {
+    for (int i = 0; i < 100; i++)
+    {
         randomNumber = rand() % buttonCount;
         sequence.push_back(randomNumber);
     }
 }
 
-void Model::gameBegins() {
-    qDebug() << "in gameBegins";
+void Model::gameBegins()
+{
     generateSequence();
-    qDebug() << "Sequence: " << sequence;
     emit gameStartedSignal();
     isPlaying = true;
     emit playSequence(sequence);
 }
 
-void Model::addInput(int buttonValue) {
+void Model::addInput(int buttonValue)
+{
+
     inputSequence.push_back(buttonValue);
 
-    if ((int) inputSequence.size() == progress) {
-        if (progress < 99 && validateInputSequence()) {
+    if ((int) inputSequence.size() == progress + 1)
+    {
+        if (progress < 99 && validateInputSequence())
+        {
             progress++;
             emit progressChanged(progress);
             emit playSequence(sequence);
-        } else if (validateInputSequence()) {
+        }
+        else if (validateInputSequence())
+        {
             progress++;
             emit progressChanged(progress);
             wonGame = true;
             isPlaying = false;
             emit playerWon();
-        } else {
+        }
+        else
+        {
             lostGame = true;
             isPlaying = false;
             progress = 0;

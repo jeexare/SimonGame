@@ -105,7 +105,7 @@ QPushButton#button1:disabled { background-color:rgb(0, 8, 76); }</string>
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>25</height>
+     <height>17</height>
     </rect>
    </property>
   </widget>
