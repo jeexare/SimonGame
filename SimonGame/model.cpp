@@ -10,33 +10,31 @@ using std::rand;
 Model::Model(QObject *parent)
     : QObject{parent}
 {
-    qDebug() << "Model Constructor";
     isPlaying = wonGame = lostGame = false;
 
     progress = 0; // percentage completion of the game
     buttonCount = 2; // number of buttons on the UI
+    speed = 1.0;
 
     sequence = {};
     inputSequence = {};
+    sequenceSize = 5;
 }
 
 bool Model::validateInputSequence()
 {
-    for (int i = 0; i < progress; i++)
-        if (sequence[i] != inputSequence[i])
-        {
-            inputSequence.clear();
+    for (int i = 0; i < progress + 1; i++)
+        if (sequence.at(i) != inputSequence.at(i))
             return false;
-        }
 
-    inputSequence.clear();
     return true;
 }
 
 void Model::generateSequence()
 {
+    srand(time(0));
     int randomNumber;
-    for (int i = 0; i < 100; i++)
+    for (int i = 0; i < sequenceSize; i++)
     {
         randomNumber = rand() % buttonCount;
         sequence.push_back(randomNumber);
@@ -46,9 +44,10 @@ void Model::generateSequence()
 void Model::gameBegins()
 {
     generateSequence();
+    qDebug() << sequence;
     emit gameStartedSignal();
     isPlaying = true;
-    emit playSequence(sequence);
+    emit playSequenceSignal(sequence, speed);
 }
 
 void Model::addInput(int buttonValue)
@@ -58,27 +57,34 @@ void Model::addInput(int buttonValue)
 
     if ((int) inputSequence.size() == progress + 1)
     {
-        if (progress < 99 && validateInputSequence())
+        if (progress < sequenceSize - 1 && validateInputSequence())
         {
+            inputSequence.clear();
+            qDebug() << "Correct: " << inputSequence;
             progress++;
-            emit progressChanged(progress);
-            emit playSequence(sequence);
+            speed = speed - 0.05;
+            emit progressChangedSignal(progress);
+            emit playSequenceSignal(sequence, speed);
         }
         else if (validateInputSequence())
         {
+            inputSequence.clear();
+            sequence.clear();
             progress++;
-            emit progressChanged(progress);
+            emit progressChangedSignal(progress);
             wonGame = true;
             isPlaying = false;
-            emit playerWon();
+            emit playerWonSignal();
         }
-        else
+        else if (!validateInputSequence())
         {
+            inputSequence.clear();
+            sequence.clear();
+            progress = 0;
+            emit progressChangedSignal(progress);
             lostGame = true;
             isPlaying = false;
-            progress = 0;
-            emit progressChanged(progress);
-            emit playerLost();
+            emit playerLostSignal();
         }
     }
 }

@@ -25,7 +25,7 @@ MainWindow::MainWindow(Model* model, QWidget *parent)
 
     // From Model to View
     connect(model,
-            &Model::progressChanged,
+            &Model::progressChangedSignal,
             this,
             &MainWindow::changeProgressBar);
 
@@ -35,9 +35,19 @@ MainWindow::MainWindow(Model* model, QWidget *parent)
             &MainWindow::startGame);
 
     connect(model,
-            &Model::playSequence,
+            &Model::playSequenceSignal,
             this,
-            [this](vector<int> sequence){ this->displaySequence(sequence); });
+            &MainWindow::displaySequence);
+
+    connect(model,
+            &Model::playerLostSignal,
+            this,
+            &MainWindow::showPlayerLost);
+
+    connect(model,
+            &Model::playerWonSignal,
+            this,
+            &MainWindow::showPlayerWon);
 }
 
 MainWindow::~MainWindow()
@@ -55,7 +65,7 @@ void MainWindow::startGame()
     ui->startButton->setEnabled(false);
 }
 
-void MainWindow::displaySequence(vector<int> sequence)
+void MainWindow::displaySequence(vector<int> sequence, double speed)
 {
     int progress = ui->progressBar->value();
 
@@ -64,22 +74,20 @@ void MainWindow::displaySequence(vector<int> sequence)
 
     for (int i = 0; i < progress + 1; i++)
     {
-        // Add a singleshot that wraps the if-statement
-        // the time increases with progress, to delay the buttons highlighting
-        QTimer::singleShot(i * 1200, this, [this, sequence, i] ()
+        QTimer::singleShot((i * 1200) * speed, this, [this, sequence, i, speed] ()
         {
             if (sequence.at(i) == 0)
             {
-                highlightButton(0); // Add speed parameter
+                highlightButton(0, speed);
             } else
             {
-                highlightButton(1);
+                highlightButton(1, speed);
             }
         });
 
     }
 
-    QTimer::singleShot((progress + 1) * 1210, this, [this]()
+    QTimer::singleShot(((progress + 1) * 1210) * speed, this, [this]()
     {
         ui->button0->setEnabled(true);
         ui->button1->setEnabled(true);
@@ -87,14 +95,14 @@ void MainWindow::displaySequence(vector<int> sequence)
 }
 
 
-void MainWindow::highlightButton(int buttonValue)
+void MainWindow::highlightButton(int buttonValue, double speed)
 {
     if (buttonValue == 0)
     {
         QString styleSheet0 = ui->button0->styleSheet();
         ui->button0->setStyleSheet("QPushButton#button0:disabled {background-color: rgb(255, 255, 255);}");
 
-        QTimer::singleShot(1000, this, [this]()
+        QTimer::singleShot(1000 * speed, this, [this]()
         {
             ui->button0->setStyleSheet("");
         });
@@ -103,9 +111,23 @@ void MainWindow::highlightButton(int buttonValue)
         QString styleSheet1 = ui->button1->styleSheet();
         ui->button1->setStyleSheet("QPushButton#button1:disabled {background-color: rgb(255, 255, 255);}");
 
-        QTimer::singleShot(1000, this, [this]()
+        QTimer::singleShot(1000 * speed, this, [this]()
         {
             ui->button1->setStyleSheet("");
         });
     }
+}
+
+void MainWindow::showPlayerLost()
+{
+    ui->startButton->setEnabled(true);
+    ui->button0->setEnabled(false);
+    ui->button1->setEnabled(false);
+}
+
+void MainWindow::showPlayerWon()
+{
+    ui->startButton->setEnabled(true);
+    ui->button0->setEnabled(false);
+    ui->button1->setEnabled(false);
 }

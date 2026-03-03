@@ -4,6 +4,7 @@
 #include <QObject>
 #include <vector>
 #include <QDebug>
+
 using std::vector;
 
 /**
@@ -30,11 +31,12 @@ private:
     // bool isPlayerTurn; Check if we need later TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
 
     int progress;
+    double speed;
     int buttonCount;
 
     vector<int> sequence;
     vector<int> inputSequence;
-
+    int sequenceSize;
 
     /**
      * @brief validateInputSequence checks the input sequence from the user against the established sequence.
@@ -75,23 +77,23 @@ signals:
     /**
      * @brief hasWon is emitted when the player wins the game
      */
-    void playerWon();
+    void playerWonSignal();
 
     /**
      * @brief hasLost is emitted when the player loses the game
      */
-    void playerLost();
+    void playerLostSignal();
 
     /**
      * @brief progressChanged is emmited when the progress changes
      * @param currentProgress between 0-99
      */
-    void progressChanged(int currentProgress);
+    void progressChangedSignal(int currentProgress);
 
     /**
      * @brief playSequence emitted when it's time to play the sequence
      */
-    void playSequence(std::vector<int> sequence);
+    void playSequenceSignal(std::vector<int> sequence, double speed);
 
     // /**
     //  * @brief playersTurn emitted when it's player's turn

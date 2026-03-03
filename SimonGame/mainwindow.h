@@ -25,11 +25,15 @@ public slots:
 
     void startGame();
 
-    void displaySequence(std::vector<int> sequence);
+    void displaySequence(std::vector<int> sequence, double speed);
+
+    void showPlayerLost();
+
+    void showPlayerWon();
 
 private:
     Ui::MainWindow *ui;
 
-    void highlightButton(int buttonValue);
+    void highlightButton(int buttonValue, double speed);
 };
 #endif // MAINWINDOW_H
