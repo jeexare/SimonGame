@@ -70,7 +70,7 @@ signals:
      * @brief startGame is emitted everytime the game starts
      * @param sequence the sequence for this game
      */
-    void gameStarted();
+    void gameStartedSignal();
 
     /**
      * @brief hasWon is emitted when the player wins the game

@@ -30,7 +30,7 @@ MainWindow::MainWindow(Model* model, QWidget *parent)
             &MainWindow::changeProgressBar);
 
     connect(model,
-            &Model::gameStarted,
+            &Model::gameStartedSignal,
             this,
             &MainWindow::startGame);
 
