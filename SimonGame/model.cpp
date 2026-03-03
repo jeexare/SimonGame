@@ -1,5 +1,6 @@
 #include "model.h"
 
+
 using std::rand;
 
 /**
@@ -10,6 +11,7 @@ using std::rand;
 Model::Model(QObject *parent)
     : QObject{parent}
 {
+    qDebug() << "Model Constructor";
     isPlaying = wonGame = lostGame = false;
 
     progress = 0; // percentage completion of the game
@@ -39,10 +41,12 @@ void Model::generateSequence() {
 }
 
 void Model::gameBegins() {
+    qDebug() << "in gameBegins";
     generateSequence();
-    emit gameStarted(sequence);
+    qDebug() << "Sequence: " << sequence;
+    emit gameStartedSignal();
     isPlaying = true;
-    emit playSequence();
+    emit playSequence(sequence);
 }
 
 void Model::addInput(int buttonValue) {
@@ -52,7 +56,7 @@ void Model::addInput(int buttonValue) {
         if (progress < 99 && validateInputSequence()) {
             progress++;
             emit progressChanged(progress);
-            emit playSequence();
+            emit playSequence(sequence);
         } else if (validateInputSequence()) {
             progress++;
             emit progressChanged(progress);

@@ -23,13 +23,12 @@ public:
 public slots:
     void changeProgressBar(int progress);
 
-    void startGame(std::vector<int> sequence);
+    void startGame();
 
-    void displaySequence();
+    void displaySequence(std::vector<int> sequence);
 
 private:
     Ui::MainWindow *ui;
-    vector<int> viewSequence;
 
     void highlightButton(int buttonValue);
 };

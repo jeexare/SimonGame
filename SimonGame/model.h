@@ -3,6 +3,7 @@
 
 #include <QObject>
 #include <vector>
+#include <QDebug>
 using std::vector;
 
 /**
@@ -69,7 +70,7 @@ signals:
      * @brief startGame is emitted everytime the game starts
      * @param sequence the sequence for this game
      */
-    void gameStarted(std::vector<int> sequence);
+    void gameStarted();
 
     /**
      * @brief hasWon is emitted when the player wins the game
@@ -90,7 +91,7 @@ signals:
     /**
      * @brief playSequence emitted when it's time to play the sequence
      */
-    void playSequence();
+    void playSequence(std::vector<int> sequence);
 
     // /**
     //  * @brief playersTurn emitted when it's player's turn

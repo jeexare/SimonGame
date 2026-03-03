@@ -32,12 +32,12 @@ MainWindow::MainWindow(Model* model, QWidget *parent)
     connect(model,
             &Model::gameStarted,
             this,
-            [this](vector<int> sequence){ this->startGame(sequence);});
+            &MainWindow::startGame);
 
     connect(model,
             &Model::playSequence,
             this,
-            &MainWindow::displaySequence);
+            [this](vector<int> sequence){ this->displaySequence(sequence);});
 
 
 }
@@ -53,20 +53,14 @@ void MainWindow::changeProgressBar(int progress)
     ui->progressBar->valueChanged(progress);
 }
 
-void MainWindow::startGame(vector<int> sequence)
+void MainWindow::startGame()
 {
     ui->startButton->setEnabled(false);
-    viewSequence = sequence;
-    qDebug() << viewSequence;
 }
 
-void MainWindow::displaySequence()
+void MainWindow::displaySequence(vector<int> sequence)
 {
     int progress = ui->progressBar->value();
-    // QTimer *timer = new QTimer(this);
-
-    // connect(timer, SIGNAL(timeout()), this, SLOT(highlightButton0()));
-    // connect(timer, SIGNAL(timeout()), this, SLOT(highlightButton1()));
 
     qDebug() << "Running displaySequence";
     qDebug() << "Progress: " << progress;
@@ -75,16 +69,19 @@ void MainWindow::displaySequence()
     {
         // Add a singleshot that wraps the if-statement
         // the time increases with progress, to delay the buttons highlighting
-        if (viewSequence.at(i) == 0)
-        {
-            qDebug() << "viewSequence[i] == 0";
-            highlightButton(0); // Add speed parameter
-            // Find a way to pause code so it doesn't run everything at the same time
-        } else
-        {
-            qDebug() << "viewSequence[i] == 1";
-            highlightButton(1);
-        }
+        QTimer::singleShot(progress * 1000, this, [this, sequence, i] () {
+            if (sequence.at(i) == 0)
+            {
+                qDebug() << "viewSequence[i] == 0";
+                highlightButton(0); // Add speed parameter
+                // Find a way to pause code so it doesn't run everything at the same time
+            } else
+            {
+                qDebug() << "viewSequence[i] == 1";
+                highlightButton(1);
+            }
+        });
+
     }
 
     QTimer::singleShot((progress + 1) * 1010, this, [this]() {
