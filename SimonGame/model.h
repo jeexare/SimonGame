@@ -4,6 +4,8 @@
 #include <QObject>
 #include <vector>
 #include <QDebug>
+#include <QMediaPlayer>
+#include <QAudioOutput>
 
 using std::vector;
 
@@ -38,6 +40,9 @@ private:
     vector<int> inputSequence;
     int sequenceSize;
 
+    QMediaPlayer* soundEffect;
+    QAudioOutput* audioOutput;
+
     /**
      * @brief validateInputSequence checks the input sequence from the user against the established sequence.
      * @return whether or not the user's input sequence is valid (true if valid, false if otherwise)
@@ -53,6 +58,8 @@ private:
 
 public:
     explicit Model(QObject *parent = nullptr);
+
+    ~Model();
 
 public slots:
     /**
@@ -72,17 +79,17 @@ signals:
      * @brief startGame is emitted everytime the game starts
      * @param sequence the sequence for this game
      */
-    void gameStartedSignal();
+    void gameStartedSignal(QMediaPlayer* soundEffect, QAudioOutput* audioPlayer);
 
     /**
      * @brief hasWon is emitted when the player wins the game
      */
-    void playerWonSignal();
+    void playerWonSignal(QMediaPlayer* soundEffect, QAudioOutput* audioPlayer);
 
     /**
      * @brief hasLost is emitted when the player loses the game
      */
-    void playerLostSignal();
+    void playerLostSignal(QMediaPlayer* soundEffect, QAudioOutput* audioPlayer);
 
     /**
      * @brief progressChanged is emmited when the progress changes
@@ -93,12 +100,7 @@ signals:
     /**
      * @brief playSequence emitted when it's time to play the sequence
      */
-    void playSequenceSignal(std::vector<int> sequence, double speed);
-
-    // /**
-    //  * @brief playersTurn emitted when it's player's turn
-    //  */
-    // void playersTurn(); Check if needed TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+    void playSequenceSignal(std::vector<int> sequence, double speed, QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
 };
 
 #endif // MODEL_H

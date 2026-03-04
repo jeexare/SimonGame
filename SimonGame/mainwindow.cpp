@@ -1,6 +1,8 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 
+#include <QFile>
+
 MainWindow::MainWindow(Model* model, QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -65,68 +67,91 @@ void MainWindow::startGame()
     ui->startButton->setEnabled(false);
 }
 
-void MainWindow::displaySequence(vector<int> sequence, double speed)
+void MainWindow::displaySequence(vector<int> sequence, double speed, QMediaPlayer* soundEffect, QAudioOutput* audioOutput)
 {
     int progress = ui->progressBar->value();
+    audioOutput->setVolume(1.0);
+
+    QTimer::singleShot(3000, this, [soundEffect] () { soundEffect->stop(); } );
 
     ui->button0->setEnabled(false);
     ui->button1->setEnabled(false);
 
     for (int i = 0; i < progress + 1; i++)
     {
-        QTimer::singleShot((i * 1200) * speed, this, [this, sequence, i, speed] ()
+        QTimer::singleShot((i * 1200) * speed, this, [this, sequence, i, speed, soundEffect] ()
         {
             if (sequence.at(i) == 0)
             {
-                highlightButton(0, speed);
+                soundEffect->setSource(QUrl("qrc:/audio/8BitBeep0.mp3"));
+                highlightButton(0, speed, soundEffect);
             } else
             {
-                highlightButton(1, speed);
+                soundEffect->setSource(QUrl("qrc:/audio/8BitBeep1.mp3"));
+                highlightButton(1, speed, soundEffect);
             }
         });
 
     }
 
-    QTimer::singleShot(((progress + 1) * 1210) * speed, this, [this]()
+    QTimer::singleShot(((progress + 1) * 1210) * speed, this, [this, soundEffect]()
     {
         ui->button0->setEnabled(true);
         ui->button1->setEnabled(true);
+        soundEffect->stop();
     });
 }
 
 
-void MainWindow::highlightButton(int buttonValue, double speed)
+void MainWindow::highlightButton(int buttonValue, double speed, QMediaPlayer* soundEffect)
 {
     if (buttonValue == 0)
     {
         QString styleSheet0 = ui->button0->styleSheet();
         ui->button0->setStyleSheet("QPushButton#button0:disabled {background-color: rgb(255, 255, 255);}");
+        soundEffect->play();
 
-        QTimer::singleShot(1000 * speed, this, [this]()
+        QTimer::singleShot(1000 * speed, this, [this] ()
         {
             ui->button0->setStyleSheet("");
+
         });
     } else if (buttonValue == 1)
     {
         QString styleSheet1 = ui->button1->styleSheet();
         ui->button1->setStyleSheet("QPushButton#button1:disabled {background-color: rgb(255, 255, 255);}");
+        soundEffect->play();
 
-        QTimer::singleShot(1000 * speed, this, [this]()
+        QTimer::singleShot(1000 * speed, this, [this, soundEffect] ()
         {
             ui->button1->setStyleSheet("");
+            soundEffect->stop();
         });
     }
 }
 
-void MainWindow::showPlayerLost()
+void MainWindow::showPlayerLost(QMediaPlayer* soundEffect, QAudioOutput* audioOutput)
 {
+    soundEffect->setSource(QUrl("qrc:/audio/8BitLosingSound.mp3"));
+    audioOutput->setVolume(1.0);
+    soundEffect->play();
+
+    QTimer::singleShot(2530, this, [soundEffect] () { soundEffect->stop(); } );
+
     ui->startButton->setEnabled(true);
     ui->button0->setEnabled(false);
     ui->button1->setEnabled(false);
 }
 
-void MainWindow::showPlayerWon()
+void MainWindow::showPlayerWon(QMediaPlayer* soundEffect, QAudioOutput* audioOutput)
 {
+
+    soundEffect->setSource(QUrl("qrc:/audio/8BitWinningSound.mp3"));
+    audioOutput->setVolume(1.0);
+    soundEffect->play();
+
+    QTimer::singleShot(3000, this, [soundEffect] () { soundEffect->stop(); } );
+
     ui->startButton->setEnabled(true);
     ui->button0->setEnabled(false);
     ui->button1->setEnabled(false);

@@ -19,6 +19,15 @@ Model::Model(QObject *parent)
     sequence = {};
     inputSequence = {};
     sequenceSize = 5;
+
+    soundEffect = new QMediaPlayer;
+    audioOutput = new QAudioOutput;
+    soundEffect->setAudioOutput(audioOutput);
+}
+
+Model::~Model() {
+    delete soundEffect;
+    delete audioOutput;
 }
 
 bool Model::validateInputSequence()
@@ -45,9 +54,9 @@ void Model::gameBegins()
 {
     generateSequence();
     qDebug() << sequence;
-    emit gameStartedSignal();
+    emit gameStartedSignal(soundEffect, audioOutput);
     isPlaying = true;
-    emit playSequenceSignal(sequence, speed);
+    emit playSequenceSignal(sequence, speed, soundEffect, audioOutput);
 }
 
 void Model::addInput(int buttonValue)
@@ -60,11 +69,10 @@ void Model::addInput(int buttonValue)
         if (progress < sequenceSize - 1 && validateInputSequence())
         {
             inputSequence.clear();
-            qDebug() << "Correct: " << inputSequence;
             progress++;
             speed = speed - 0.05;
             emit progressChangedSignal(progress);
-            emit playSequenceSignal(sequence, speed);
+            emit playSequenceSignal(sequence, speed, soundEffect, audioOutput);
         }
         else if (validateInputSequence())
         {
@@ -74,7 +82,7 @@ void Model::addInput(int buttonValue)
             emit progressChangedSignal(progress);
             wonGame = true;
             isPlaying = false;
-            emit playerWonSignal();
+            emit playerWonSignal(soundEffect, audioOutput);
         }
         else if (!validateInputSequence())
         {
@@ -84,7 +92,7 @@ void Model::addInput(int buttonValue)
             emit progressChangedSignal(progress);
             lostGame = true;
             isPlaying = false;
-            emit playerLostSignal();
+            emit playerLostSignal(soundEffect, audioOutput);
         }
     }
 }

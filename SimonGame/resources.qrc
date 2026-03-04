@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/audio">
+        <file>8BitLosingSound.mp3</file>
+        <file>8BitStartGame.mp3</file>
+        <file>8BitWinningSound.mp3</file>
+        <file>8BitBeep0.mp3</file>
+        <file>8BitBeep1.mp3</file>
+    </qresource>
+</RCC>
