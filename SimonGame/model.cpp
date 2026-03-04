@@ -53,7 +53,6 @@ void Model::generateSequence()
 void Model::gameBegins()
 {
     generateSequence();
-    qDebug() << sequence;
     emit gameStartedSignal(soundEffect, audioOutput);
     isPlaying = true;
     emit playSequenceSignal(sequence, speed, soundEffect, audioOutput);
