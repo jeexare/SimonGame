@@ -64,7 +64,31 @@ void Model::addInput(int buttonValue)
 
     inputSequence.push_back(buttonValue);
 
-    if ((int) inputSequence.size() == progress + 1)
+    if (buttonValue == 1)
+    {
+        soundEffect->setSource(QUrl("qrc:/audio/8BitBeep1.mp3"));
+        audioOutput->setVolume(1.0);
+        soundEffect->play();
+    }
+    else
+    {
+        soundEffect->setSource(QUrl("qrc:/audio/8BitBeep0.mp3"));
+        audioOutput->setVolume(1.0);
+        soundEffect->play();
+    }
+
+    // CHECK FOR BUG: LOSING ON FIRST TURN, THEN COPY NEXT GAMES SEQUENCE then it crashes --------------------------------------------
+    if (!validateInputSequence())
+    {
+        inputSequence.clear();
+        sequence.clear();
+        progress = 0;
+        emit progressChangedSignal(progress);
+        lostGame = true;
+        isPlaying = false;
+        emit playerLostSignal(soundEffect, audioOutput);
+    }
+    else if ((int) inputSequence.size() == progress + 1)
     {
         if (progress < sequenceSize - 1 && validateInputSequence())
         {
@@ -84,15 +108,8 @@ void Model::addInput(int buttonValue)
             isPlaying = false;
             emit playerWonSignal(soundEffect, audioOutput);
         }
-        else if (!validateInputSequence())
-        {
-            inputSequence.clear();
-            sequence.clear();
-            progress = 0;
-            emit progressChangedSignal(progress);
-            lostGame = true;
-            isPlaying = false;
-            emit playerLostSignal(soundEffect, audioOutput);
-        }
+
     }
+
+
 }
