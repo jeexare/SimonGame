@@ -32,7 +32,7 @@ Model::~Model() {
 
 bool Model::validateInputSequence()
 {
-    for (int i = 0; i < progress + 1; i++)
+    for (int i = 0; i < 1; i++)
         if (sequence.at(i) != inputSequence.at(i))
             return false;
 
@@ -65,12 +65,16 @@ void Model::addInput(int buttonValue)
 
     if (buttonValue == 1)
     {
+        // soundEffect->stop();
+        qDebug() << "Button 1 pressed: " << soundEffect->isPlaying();
         soundEffect->setSource(QUrl("qrc:/audio/8BitBeep1.mp3"));
         audioOutput->setVolume(1.0);
         soundEffect->play();
     }
     else
     {
+        qDebug() << "Button 0 pressed: " << soundEffect->isPlaying();;
+        // soundEffect->stop();
         soundEffect->setSource(QUrl("qrc:/audio/8BitBeep0.mp3"));
         audioOutput->setVolume(1.0);
         soundEffect->play();

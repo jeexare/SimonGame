@@ -72,6 +72,8 @@ void MainWindow::startGame()
 void MainWindow::displaySequence(vector<int> sequence, double speed, QMediaPlayer* soundEffect, QAudioOutput* audioOutput)
 {
     int progress = ui->progressBar->value();
+
+    // soundEffect->stop();
     audioOutput->setVolume(1.0);
 
     // QTimer::singleShot(3000, this, [soundEffect] () { soundEffect->stop(); } );
@@ -85,10 +87,12 @@ void MainWindow::displaySequence(vector<int> sequence, double speed, QMediaPlaye
         {
             if (sequence.at(i) == 0)
             {
+                // soundEffect->stop();
                 soundEffect->setSource(QUrl("qrc:/audio/8BitBeep0.mp3"));
                 highlightButton(0, speed, soundEffect);
             } else
             {
+                // soundEffect->stop();
                 soundEffect->setSource(QUrl("qrc:/audio/8BitBeep1.mp3"));
                 highlightButton(1, speed, soundEffect);
             }
@@ -100,7 +104,7 @@ void MainWindow::displaySequence(vector<int> sequence, double speed, QMediaPlaye
     {
         ui->button0->setEnabled(true);
         ui->button1->setEnabled(true);
-        soundEffect->stop();
+        // soundEffect->stop();
     });
 }
 
@@ -127,7 +131,7 @@ void MainWindow::highlightButton(int buttonValue, double speed, QMediaPlayer* so
         QTimer::singleShot(1000 * speed, this, [this, soundEffect] ()
         {
             ui->button1->setStyleSheet("");
-            soundEffect->stop();
+            // soundEffect->stop();
         });
     }
 }
