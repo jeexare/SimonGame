@@ -38,21 +38,23 @@ bool Model::validateInputSequence()
 void Model::generateSequence()
 {
     sequence.clear();
-    srand(time(0));
+    srand(time(0)); // Seed the RNG
     int randomNumber;
 
     for (int i = 0; i < 100; i++)
     {
-        randomNumber = rand() % 2;
+        randomNumber = rand() % 2; // Random number between 0-1
         sequence.push_back(randomNumber);
     }
 }
 
 void Model::gameBegins()
 {
+    // Reset progress and generate new sequence
     progress = 0;
     generateSequence();
 
+    // Update view
     emit progressChangedSignal(progress);
     emit gameStartedSignal(soundEffect, audioOutput);
     emit playSequenceSignal(sequence, speed, soundEffect, audioOutput);
@@ -71,6 +73,7 @@ void Model::addInput(int buttonValue)
     // Check that the input is valid
     bool isInputValid = validateInputSequence();
 
+    // If input is invalid
     if (!isInputValid)
     {
         inputSequence.clear();
@@ -80,6 +83,7 @@ void Model::addInput(int buttonValue)
     // If the player is done inputing for the current round's length
     else if ((int) inputSequence.size() == progress + 1)
     {
+        // If the input is valid and we're not at the end of game
         if (progress < 99 && isInputValid)
         {
             inputSequence.clear();
@@ -88,12 +92,14 @@ void Model::addInput(int buttonValue)
             QTimer::singleShot(1000, this, [this]() { emit playSequenceSignal(sequence, speed, soundEffect, audioOutput); });
         }
 
+        // If end of game and input is valid
         else if (isInputValid)
         {
             inputSequence.clear();
             emit playerWonSignal(soundEffect, audioOutput);
         }
 
+        // Increment progress at end of turn
         progress++;
         emit progressChangedSignal(progress);
     }
