@@ -4,7 +4,7 @@ using std::rand;
 
 /**
  * @authors Gabriela Rubio and Adlyn Holmes
- * @date 2/25/2026 TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+ * @date 3/4/2026
  * Assignment 6: Simon Game
  */
 Model::Model(QObject *parent)
@@ -30,18 +30,14 @@ Model::~Model()
 bool Model::validateInputSequence()
 {
     for (size_t i = 0; i < inputSequence.size(); i++)
-    {
         if (sequence.at(i) != inputSequence.at(i))
-        {
             return false;
-        }
-    }
-
     return true;
 }
 
 void Model::generateSequence()
 {
+    sequence.clear();
     srand(time(0));
     int randomNumber;
 
@@ -79,34 +75,30 @@ void Model::addInput(int buttonValue)
         soundEffect->play();
     }
 
-    if (!validateInputSequence())
+    bool isInputValid = validateInputSequence();
+
+    if (!isInputValid)
     {
         inputSequence.clear();
-        sequence.clear();
-        progress = 0;
-        emit progressChangedSignal(progress);
         emit playerLostSignal(soundEffect, audioOutput);
     }
+
     else if ((int) inputSequence.size() == progress + 1)
     {
-        if (progress < 99 && validateInputSequence())
+        if (progress < 99 && isInputValid)
         {
             inputSequence.clear();
-            progress++;
             speed = speed - 0.05;
-            emit progressChangedSignal(progress);
             QTimer::singleShot(1000, this, [this]() { emit playSequenceSignal(sequence, speed, soundEffect, audioOutput); });
         }
-        else if (validateInputSequence())
+
+        else if (isInputValid)
         {
             inputSequence.clear();
-            sequence.clear();
-            progress++;
-            emit progressChangedSignal(progress);
             emit playerWonSignal(soundEffect, audioOutput);
         }
 
+        progress++;
+        emit progressChangedSignal(progress);
     }
-
-
 }
