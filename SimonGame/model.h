@@ -80,36 +80,50 @@ public slots:
      */
     void addInput(int buttonValue);
 
-signals:
+signals:  
     /**
-     * @brief startGame is emitted everytime the game starts
+     * @brief playButton0Signal is emitted when button 0 is pressed
+     * @param soundEffect the sound effect player object
+     * @param audioOutput object to play the audio
+     */
+    void playButton0Signal(QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
+
+    /**
+     * @brief playButton1Signal is emitted when button 1 is pressed
+     * @param soundEffect the sound effect player object
+     * @param audioOutput object to play the audio
+     */
+    void playButton1Signal(QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
+
+    /**
+     * @brief gameStartedSignal is emitted everytime the game starts
      * @param soundEffect the sound effect player object
      * @param audioOutput object to play the audio
      */
     void gameStartedSignal(QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
 
     /**
-     * @brief hasWon is emitted when the player wins the game
+     * @brief playerWonSignal is emitted when the player wins the game
      * @param soundEffect the sound effect player object
      * @param audioOutput object to play the audio
      */
     void playerWonSignal(QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
 
     /**
-     * @brief hasLost is emitted when the player loses the game
+     * @brief playerLostSignal is emitted when the player loses the game
      * @param soundEffect the sound effect player object
      * @param audioOutput object to play the audio
      */
     void playerLostSignal(QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
 
     /**
-     * @brief progressChanged is emmited when the progress changes
+     * @brief progressChangedSignal is emmited when the progress changes
      * @param currentProgress between 0-99
      */
     void progressChangedSignal(int currentProgress);
 
     /**
-     * @brief playSequence emitted when it's time to play the sequence
+     * @brief playSequenceSignal emitted when it's time to play the sequence
      * @param sequence the sequence of 0s and 1s to display as highlighted buttons in the view
      * @param speed the speed factor to increase the highlighting by
      * @param soundEffect the sound effect player object

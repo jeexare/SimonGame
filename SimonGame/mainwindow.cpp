@@ -52,6 +52,16 @@ MainWindow::MainWindow(Model* model, QWidget *parent)
             &Model::playerWonSignal,
             this,
             &MainWindow::showPlayerWon);
+
+    connect(model,
+            &Model::playButton0Signal,
+            this,
+            &MainWindow::playButton0Sound);
+
+    connect(model,
+            &Model::playButton1Signal,
+            this,
+            &MainWindow::playButton1Sound);
 }
 
 MainWindow::~MainWindow()
@@ -101,7 +111,6 @@ void MainWindow::displaySequence(vector<int> sequence, double speed, QMediaPlaye
         ui->button1->setEnabled(true);
     });
 }
-
 
 void MainWindow::highlightButton(int buttonValue, double speed, QMediaPlayer* soundEffect)
 {
@@ -162,4 +171,19 @@ void MainWindow::showPlayerWon(QMediaPlayer* soundEffect, QAudioOutput* audioOut
     ui->startButton->setEnabled(true);
     ui->button0->setEnabled(false);
     ui->button1->setEnabled(false);
+}
+
+void MainWindow::playButton0Sound(QMediaPlayer* soundEffect, QAudioOutput* audioOutput)
+{
+    soundEffect->setSource(QUrl("qrc:/audio/8BitBeep0.mp3"));
+    audioOutput->setVolume(1.0);
+    soundEffect->play();
+}
+
+
+void MainWindow::playButton1Sound(QMediaPlayer* soundEffect, QAudioOutput* audioOutput)
+{
+    soundEffect->setSource(QUrl("qrc:/audio/8BitBeep1.mp3"));
+    audioOutput->setVolume(1.0);
+    soundEffect->play();
 }

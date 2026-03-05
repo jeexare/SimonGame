@@ -65,6 +65,20 @@ public slots:
      */
     void showPlayerWon(QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
 
+    /**
+     * @brief playButton0Sound plays the sound for button 0 when pressed
+     * @param soundEffect the QmediaPlayer object to play the sound effect
+     * @param audioOutput the QAudioOutput object to play the sound effect
+     */
+    void playButton0Sound(QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
+
+    /**
+     * @brief playButton1Sound plays the sound for button 1 when pressed
+     * @param soundEffect the QmediaPlayer object to play the sound effect
+     * @param audioOutput the QAudioOutput object to play the sound effect
+     */
+    void playButton1Sound(QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
+
 private:
     // UI pointer
     Ui::MainWindow *ui;

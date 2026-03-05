@@ -64,15 +64,17 @@ void Model::addInput(int buttonValue)
 
     if (buttonValue == 1)
     {
-        soundEffect->setSource(QUrl("qrc:/audio/8BitBeep1.mp3"));
-        audioOutput->setVolume(1.0);
-        soundEffect->play();
+        emit playButton1Signal(soundEffect, audioOutput);
+        // soundEffect->setSource(QUrl("qrc:/audio/8BitBeep1.mp3"));
+        // audioOutput->setVolume(1.0);
+        // soundEffect->play();
     }
     else
     {
-        soundEffect->setSource(QUrl("qrc:/audio/8BitBeep0.mp3"));
-        audioOutput->setVolume(1.0);
-        soundEffect->play();
+        emit playButton0Signal(soundEffect, audioOutput);
+        // soundEffect->setSource(QUrl("qrc:/audio/8BitBeep0.mp3"));
+        // audioOutput->setVolume(1.0);
+        // soundEffect->play();
     }
 
     bool isInputValid = validateInputSequence();
