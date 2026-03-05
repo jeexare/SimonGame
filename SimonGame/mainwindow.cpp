@@ -29,6 +29,11 @@ MainWindow::MainWindow(Model* model, QWidget *parent)
 
     // From Model to View
     connect(model,
+            &Model::disableInputButtonsSignal,
+            this,
+            &MainWindow::disableInputButtons);
+
+    connect(model,
             &Model::progressChangedSignal,
             this,
             &MainWindow::changeProgressBar);
@@ -79,14 +84,17 @@ void MainWindow::startGame()
     ui->startButton->setEnabled(false);
 }
 
+void MainWindow::disableInputButtons()
+{
+    ui->button0->setEnabled(false);
+    ui->button1->setEnabled(false);
+}
+
 void MainWindow::displaySequence(vector<int> sequence, double speed, QMediaPlayer* soundEffect, QAudioOutput* audioOutput)
 {
     int progress = ui->progressBar->value();
 
     audioOutput->setVolume(1.0);
-
-    ui->button0->setEnabled(false);
-    ui->button1->setEnabled(false);
 
     for (int i = 0; i < progress + 1; i++)
     {
@@ -142,7 +150,6 @@ void MainWindow::showPlayerLost(QMediaPlayer* soundEffect, QAudioOutput* audioOu
 {
     ui->loseLabel->show();
 
-
     soundEffect->setSource(QUrl("qrc:/audio/8BitLosingSound.mp3"));
     audioOutput->setVolume(1.0);
     soundEffect->play();
@@ -179,7 +186,6 @@ void MainWindow::playButton0Sound(QMediaPlayer* soundEffect, QAudioOutput* audio
     audioOutput->setVolume(1.0);
     soundEffect->play();
 }
-
 
 void MainWindow::playButton1Sound(QMediaPlayer* soundEffect, QAudioOutput* audioOutput)
 {

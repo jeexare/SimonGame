@@ -80,7 +80,12 @@ public slots:
      */
     void addInput(int buttonValue);
 
-signals:  
+signals:
+    /**
+     * @brief disableInputButtonsSignal emitted to disable the input buttons
+     */
+    void disableInputButtonsSignal();
+
     /**
      * @brief playButton0Signal is emitted when button 0 is pressed
      * @param soundEffect the sound effect player object

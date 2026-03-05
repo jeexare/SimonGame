@@ -79,6 +79,11 @@ public slots:
      */
     void playButton1Sound(QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
 
+    /**
+     * @brief disableInputButtons disables the input buttons when the signal is emitted
+     */
+    void disableInputButtons();
+
 private:
     // UI pointer
     Ui::MainWindow *ui;

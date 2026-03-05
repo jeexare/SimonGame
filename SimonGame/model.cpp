@@ -62,21 +62,13 @@ void Model::addInput(int buttonValue)
 {
     inputSequence.push_back(buttonValue);
 
+    // Emit sound for button pressed
     if (buttonValue == 1)
-    {
         emit playButton1Signal(soundEffect, audioOutput);
-        // soundEffect->setSource(QUrl("qrc:/audio/8BitBeep1.mp3"));
-        // audioOutput->setVolume(1.0);
-        // soundEffect->play();
-    }
     else
-    {
         emit playButton0Signal(soundEffect, audioOutput);
-        // soundEffect->setSource(QUrl("qrc:/audio/8BitBeep0.mp3"));
-        // audioOutput->setVolume(1.0);
-        // soundEffect->play();
-    }
 
+    // Check that the input is valid
     bool isInputValid = validateInputSequence();
 
     if (!isInputValid)
@@ -85,12 +77,14 @@ void Model::addInput(int buttonValue)
         emit playerLostSignal(soundEffect, audioOutput);
     }
 
+    // If the player is done inputing for the current round's length
     else if ((int) inputSequence.size() == progress + 1)
     {
         if (progress < 99 && isInputValid)
         {
             inputSequence.clear();
             speed = speed - 0.05;
+            emit disableInputButtonsSignal();
             QTimer::singleShot(1000, this, [this]() { emit playSequenceSignal(sequence, speed, soundEffect, audioOutput); });
         }
 
