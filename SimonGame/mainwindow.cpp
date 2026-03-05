@@ -73,10 +73,7 @@ void MainWindow::displaySequence(vector<int> sequence, double speed, QMediaPlaye
 {
     int progress = ui->progressBar->value();
 
-    // soundEffect->stop();
     audioOutput->setVolume(1.0);
-
-    // QTimer::singleShot(3000, this, [soundEffect] () { soundEffect->stop(); } );
 
     ui->button0->setEnabled(false);
     ui->button1->setEnabled(false);
@@ -87,12 +84,10 @@ void MainWindow::displaySequence(vector<int> sequence, double speed, QMediaPlaye
         {
             if (sequence.at(i) == 0)
             {
-                // soundEffect->stop();
                 soundEffect->setSource(QUrl("qrc:/audio/8BitBeep0.mp3"));
                 highlightButton(0, speed, soundEffect);
             } else
             {
-                // soundEffect->stop();
                 soundEffect->setSource(QUrl("qrc:/audio/8BitBeep1.mp3"));
                 highlightButton(1, speed, soundEffect);
             }
@@ -100,11 +95,10 @@ void MainWindow::displaySequence(vector<int> sequence, double speed, QMediaPlaye
 
     }
 
-    QTimer::singleShot(((progress + 1) * 1210) * speed, this, [this, soundEffect]()
+    QTimer::singleShot(((progress + 1) * 1210) * speed, this, [this]()
     {
         ui->button0->setEnabled(true);
         ui->button1->setEnabled(true);
-        // soundEffect->stop();
     });
 }
 
@@ -128,10 +122,9 @@ void MainWindow::highlightButton(int buttonValue, double speed, QMediaPlayer* so
         ui->button1->setStyleSheet("QPushButton#button1:disabled {background-color: rgb(255, 255, 255);}");
         soundEffect->play();
 
-        QTimer::singleShot(1000 * speed, this, [this, soundEffect] ()
+        QTimer::singleShot(1000 * speed, this, [this] ()
         {
             ui->button1->setStyleSheet("");
-            // soundEffect->stop();
         });
     }
 }
@@ -146,7 +139,6 @@ void MainWindow::showPlayerLost(QMediaPlayer* soundEffect, QAudioOutput* audioOu
     soundEffect->play();
 
     QTimer::singleShot(2530, this, [this] () {
-        // soundEffect->stop();
         ui->loseLabel->hide();
     });
 
@@ -164,7 +156,6 @@ void MainWindow::showPlayerWon(QMediaPlayer* soundEffect, QAudioOutput* audioOut
     soundEffect->play();
 
     QTimer::singleShot(3000, this, [this] () {
-        // soundEffect->stop();
         ui->winLabel->hide();
     });
 
