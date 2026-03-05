@@ -10,8 +10,6 @@ using std::rand;
 Model::Model(QObject *parent)
     : QObject{parent}
 {
-    isPlaying = wonGame = lostGame = false;
-
     progress = 0; // percentage completion of the game
     buttonCount = 2; // number of buttons on the UI
     speed = 1.0;
@@ -25,16 +23,21 @@ Model::Model(QObject *parent)
     soundEffect->setAudioOutput(audioOutput);
 }
 
-Model::~Model() {
+Model::~Model()
+{
     delete soundEffect;
     delete audioOutput;
 }
 
 bool Model::validateInputSequence()
 {
-    for (int i = 0; i < 1; i++)
+    for (size_t i = 0; i < inputSequence.size(); i++)
+    {
         if (sequence.at(i) != inputSequence.at(i))
+        {
             return false;
+        }
+    }
 
     return true;
 }
@@ -43,6 +46,7 @@ void Model::generateSequence()
 {
     srand(time(0));
     int randomNumber;
+
     for (int i = 0; i < sequenceSize; i++)
     {
         randomNumber = rand() % buttonCount;
@@ -52,15 +56,16 @@ void Model::generateSequence()
 
 void Model::gameBegins()
 {
+    progress = 0;
     generateSequence();
+
+    emit progressChangedSignal(progress);
     emit gameStartedSignal(soundEffect, audioOutput);
-    isPlaying = true;
     emit playSequenceSignal(sequence, speed, soundEffect, audioOutput);
 }
 
 void Model::addInput(int buttonValue)
 {
-
     inputSequence.push_back(buttonValue);
 
     if (buttonValue == 1)
@@ -94,7 +99,7 @@ void Model::addInput(int buttonValue)
             progress++;
             speed = speed - 0.05;
             emit progressChangedSignal(progress);
-            emit playSequenceSignal(sequence, speed, soundEffect, audioOutput);
+            QTimer::singleShot(1000, this, [this]() { emit playSequenceSignal(sequence, speed, soundEffect, audioOutput); });
         }
         else if (validateInputSequence())
         {

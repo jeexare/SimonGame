@@ -86,16 +86,16 @@ void MainWindow::displaySequence(vector<int> sequence, double speed, QMediaPlaye
             {
                 soundEffect->setSource(QUrl("qrc:/audio/8BitBeep0.mp3"));
                 highlightButton(0, speed, soundEffect);
-            } else
+            }
+            else
             {
                 soundEffect->setSource(QUrl("qrc:/audio/8BitBeep1.mp3"));
                 highlightButton(1, speed, soundEffect);
             }
         });
-
     }
 
-    QTimer::singleShot(((progress + 1) * 1210) * speed, this, [this]()
+    QTimer::singleShot(((progress + 1) * 1250) * speed, this, [this]()
     {
         ui->button0->setEnabled(true);
         ui->button1->setEnabled(true);
@@ -111,7 +111,7 @@ void MainWindow::highlightButton(int buttonValue, double speed, QMediaPlayer* so
         ui->button0->setStyleSheet("QPushButton#button0:disabled {background-color: rgb(255, 255, 255);}");
         soundEffect->play();
 
-        QTimer::singleShot(1000 * speed, this, [this] ()
+        QTimer::singleShot(900 * speed, this, [this] ()
         {
             ui->button0->setStyleSheet("");
 
@@ -122,7 +122,7 @@ void MainWindow::highlightButton(int buttonValue, double speed, QMediaPlayer* so
         ui->button1->setStyleSheet("QPushButton#button1:disabled {background-color: rgb(255, 255, 255);}");
         soundEffect->play();
 
-        QTimer::singleShot(1000 * speed, this, [this] ()
+        QTimer::singleShot(900 * speed, this, [this] ()
         {
             ui->button1->setStyleSheet("");
         });

@@ -3,7 +3,6 @@
 
 #include <QMainWindow>
 #include "model.h"
-#include <QTimer>
 #include <QDebug>
 
 QT_BEGIN_NAMESPACE

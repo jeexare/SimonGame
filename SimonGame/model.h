@@ -4,6 +4,7 @@
 #include <QObject>
 #include <vector>
 #include <QDebug>
+#include <QTimer>
 #include <QMediaPlayer>
 #include <QAudioOutput>
 
