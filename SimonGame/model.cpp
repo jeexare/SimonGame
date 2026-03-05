@@ -11,12 +11,10 @@ Model::Model(QObject *parent)
     : QObject{parent}
 {
     progress = 0; // percentage completion of the game
-    buttonCount = 2; // number of buttons on the UI
     speed = 1.0;
 
     sequence = {};
     inputSequence = {};
-    sequenceSize = 5;
 
     soundEffect = new QMediaPlayer;
     audioOutput = new QAudioOutput;
@@ -47,9 +45,9 @@ void Model::generateSequence()
     srand(time(0));
     int randomNumber;
 
-    for (int i = 0; i < sequenceSize; i++)
+    for (int i = 0; i < 100; i++)
     {
-        randomNumber = rand() % buttonCount;
+        randomNumber = rand() % 2;
         sequence.push_back(randomNumber);
     }
 }
@@ -87,13 +85,11 @@ void Model::addInput(int buttonValue)
         sequence.clear();
         progress = 0;
         emit progressChangedSignal(progress);
-        lostGame = true;
-        isPlaying = false;
         emit playerLostSignal(soundEffect, audioOutput);
     }
     else if ((int) inputSequence.size() == progress + 1)
     {
-        if (progress < sequenceSize - 1 && validateInputSequence())
+        if (progress < 99 && validateInputSequence())
         {
             inputSequence.clear();
             progress++;
@@ -107,8 +103,6 @@ void Model::addInput(int buttonValue)
             sequence.clear();
             progress++;
             emit progressChangedSignal(progress);
-            wonGame = true;
-            isPlaying = false;
             emit playerWonSignal(soundEffect, audioOutput);
         }
 

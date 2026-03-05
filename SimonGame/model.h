@@ -20,7 +20,7 @@ using std::vector;
  * as well as boolean variables to keep track of the game's status.
  *
  * @authors Gabriela Rubio and Adlyn Holmes
- * @date 2/25/2026 TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+ * @date 3/4/2026
  * Assignment 6: Simon Game
  */
 class Model : public QObject
@@ -28,19 +28,17 @@ class Model : public QObject
     Q_OBJECT
 
 private:
-    bool isPlaying;
-    bool wonGame;
-    bool lostGame;
-    // bool isPlayerTurn; Check if we need later TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
-
+    // Tracks the current input sequence length
     int progress;
+    // Tracks the speed factor
     double speed;
-    int buttonCount;
 
+    // Randomly generated sequences of 0s and 1s that corresponds to each button in the view
     vector<int> sequence;
+    // The current buttons pressed by the users, as a sequence of 0s and 1s
     vector<int> inputSequence;
-    int sequenceSize;
 
+    // Player for the sound effects
     QMediaPlayer* soundEffect;
     QAudioOutput* audioOutput;
 
@@ -58,8 +56,15 @@ private:
 
 
 public:
+    /**
+     * @brief Model constructor
+     * @param parent inherits from QObject
+     */
     explicit Model(QObject *parent = nullptr);
 
+    /**
+     * @brief Model destructor. Deletes the sound effect pointers.
+     */
     ~Model();
 
 public slots:
@@ -78,19 +83,24 @@ public slots:
 signals:
     /**
      * @brief startGame is emitted everytime the game starts
-     * @param sequence the sequence for this game
+     * @param soundEffect the sound effect player object
+     * @param audioOutput object to play the audio
      */
-    void gameStartedSignal(QMediaPlayer* soundEffect, QAudioOutput* audioPlayer);
+    void gameStartedSignal(QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
 
     /**
      * @brief hasWon is emitted when the player wins the game
+     * @param soundEffect the sound effect player object
+     * @param audioOutput object to play the audio
      */
-    void playerWonSignal(QMediaPlayer* soundEffect, QAudioOutput* audioPlayer);
+    void playerWonSignal(QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
 
     /**
      * @brief hasLost is emitted when the player loses the game
+     * @param soundEffect the sound effect player object
+     * @param audioOutput object to play the audio
      */
-    void playerLostSignal(QMediaPlayer* soundEffect, QAudioOutput* audioPlayer);
+    void playerLostSignal(QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
 
     /**
      * @brief progressChanged is emmited when the progress changes
@@ -100,6 +110,10 @@ signals:
 
     /**
      * @brief playSequence emitted when it's time to play the sequence
+     * @param sequence the sequence of 0s and 1s to display as highlighted buttons in the view
+     * @param speed the speed factor to increase the highlighting by
+     * @param soundEffect the sound effect player object
+     * @param audioOutput object to play the audio
      */
     void playSequenceSignal(std::vector<int> sequence, double speed, QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
 };
