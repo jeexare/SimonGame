@@ -1,6 +1,16 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 
+/**
+ * @brief MainWindow::MainWindow the view for our UI component
+ * @param model the model object for the backend
+ * @param parent inherits from QMainWindow
+ *
+ * @authors Gabriela Rubio and Adlyn Holmes
+ * @date 3/4/2026
+ * Assignment 6: Simon Game
+ */
+
 MainWindow::MainWindow(Model* model, QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -94,21 +104,23 @@ void MainWindow::displaySequence(vector<int> sequence, double speed, QMediaPlaye
 
     for (int i = 0; i < progress + 1; i++)
     {
+        // Increase waiting time to flash the next button in the sequence
         QTimer::singleShot((i * 1200) * speed, this, [this, sequence, i, speed, soundEffect] ()
         {
             if (sequence.at(i) == 0)
             {
-                soundEffect->setSource(QUrl("qrc:/audio/8BitBeep0.mp3"));
+                soundEffect->setSource(QUrl("qrc:/audio/8BitBeep0.mp3")); // Set sound to button 0
                 highlightButton(0, speed, soundEffect);
             }
             else
             {
-                soundEffect->setSource(QUrl("qrc:/audio/8BitBeep1.mp3"));
+                soundEffect->setSource(QUrl("qrc:/audio/8BitBeep1.mp3")); // Set sound to button 1
                 highlightButton(1, speed, soundEffect);
             }
         });
     }
 
+    // Enable buttons after sequence is done playing
     QTimer::singleShot(((progress + 1) * 1250) * speed, this, [this]()
     {
         ui->button0->setEnabled(true);
