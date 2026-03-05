@@ -8,6 +8,8 @@ MainWindow::MainWindow(Model* model, QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    ui->loseLabel->hide();
+    ui->winLabel->hide();
 
     // From View to Model
     connect(ui->button0,
@@ -72,7 +74,7 @@ void MainWindow::displaySequence(vector<int> sequence, double speed, QMediaPlaye
     int progress = ui->progressBar->value();
     audioOutput->setVolume(1.0);
 
-    QTimer::singleShot(3000, this, [soundEffect] () { soundEffect->stop(); } );
+    // QTimer::singleShot(3000, this, [soundEffect] () { soundEffect->stop(); } );
 
     ui->button0->setEnabled(false);
     ui->button1->setEnabled(false);
@@ -132,11 +134,17 @@ void MainWindow::highlightButton(int buttonValue, double speed, QMediaPlayer* so
 
 void MainWindow::showPlayerLost(QMediaPlayer* soundEffect, QAudioOutput* audioOutput)
 {
+    ui->loseLabel->show();
+
+
     soundEffect->setSource(QUrl("qrc:/audio/8BitLosingSound.mp3"));
     audioOutput->setVolume(1.0);
     soundEffect->play();
 
-    QTimer::singleShot(2530, this, [soundEffect] () { soundEffect->stop(); } );
+    QTimer::singleShot(2530, this, [this] () {
+        // soundEffect->stop();
+        ui->loseLabel->hide();
+    });
 
     ui->startButton->setEnabled(true);
     ui->button0->setEnabled(false);
@@ -145,12 +153,16 @@ void MainWindow::showPlayerLost(QMediaPlayer* soundEffect, QAudioOutput* audioOu
 
 void MainWindow::showPlayerWon(QMediaPlayer* soundEffect, QAudioOutput* audioOutput)
 {
+    ui->winLabel->show();
 
     soundEffect->setSource(QUrl("qrc:/audio/8BitWinningSound.mp3"));
     audioOutput->setVolume(1.0);
     soundEffect->play();
 
-    QTimer::singleShot(3000, this, [soundEffect] () { soundEffect->stop(); } );
+    QTimer::singleShot(3000, this, [this] () {
+        // soundEffect->stop();
+        ui->winLabel->hide();
+    });
 
     ui->startButton->setEnabled(true);
     ui->button0->setEnabled(false);
