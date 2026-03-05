@@ -3,7 +3,6 @@
 
 #include <QObject>
 #include <vector>
-#include <QDebug>
 #include <QTimer>
 #include <QMediaPlayer>
 #include <QAudioOutput>
@@ -91,35 +90,31 @@ signals:
      * @param soundEffect the sound effect player object
      * @param audioOutput object to play the audio
      */
-    void playButton0Signal(QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
+    void playButton0Signal(QMediaPlayer* soundEffect);
 
     /**
      * @brief playButton1Signal is emitted when button 1 is pressed
      * @param soundEffect the sound effect player object
-     * @param audioOutput object to play the audio
      */
-    void playButton1Signal(QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
+    void playButton1Signal(QMediaPlayer* soundEffect);
 
     /**
      * @brief gameStartedSignal is emitted everytime the game starts
      * @param soundEffect the sound effect player object
-     * @param audioOutput object to play the audio
      */
-    void gameStartedSignal(QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
+    void gameStartedSignal(QMediaPlayer* soundEffect);
 
     /**
      * @brief playerWonSignal is emitted when the player wins the game
      * @param soundEffect the sound effect player object
-     * @param audioOutput object to play the audio
      */
-    void playerWonSignal(QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
+    void playerWonSignal(QMediaPlayer* soundEffect);
 
     /**
      * @brief playerLostSignal is emitted when the player loses the game
      * @param soundEffect the sound effect player object
-     * @param audioOutput object to play the audio
      */
-    void playerLostSignal(QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
+    void playerLostSignal(QMediaPlayer* soundEffect);
 
     /**
      * @brief progressChangedSignal is emmited when the progress changes
@@ -132,9 +127,8 @@ signals:
      * @param sequence the sequence of 0s and 1s to display as highlighted buttons in the view
      * @param speed the speed factor to increase the highlighting by
      * @param soundEffect the sound effect player object
-     * @param audioOutput object to play the audio
      */
-    void playSequenceSignal(std::vector<int> sequence, double speed, QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
+    void playSequenceSignal(std::vector<int> sequence, double speed, QMediaPlayer* soundEffect);
 };
 
 #endif // MODEL_H

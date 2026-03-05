@@ -7,10 +7,11 @@ using std::rand;
  * @date 3/4/2026
  * Assignment 6: Simon Game
  */
+
 Model::Model(QObject *parent)
     : QObject{parent}
 {
-    progress = 0; // percentage completion of the game
+    progress = 0;
     speed = 1.0;
 
     sequence = {};
@@ -19,6 +20,7 @@ Model::Model(QObject *parent)
     soundEffect = new QMediaPlayer;
     audioOutput = new QAudioOutput;
     soundEffect->setAudioOutput(audioOutput);
+    audioOutput->setVolume(1.0);
 }
 
 Model::~Model()
@@ -56,8 +58,8 @@ void Model::gameBegins()
 
     // Update view
     emit progressChangedSignal(progress);
-    emit gameStartedSignal(soundEffect, audioOutput);
-    emit playSequenceSignal(sequence, speed, soundEffect, audioOutput);
+    emit gameStartedSignal(soundEffect);
+    emit playSequenceSignal(sequence, speed, soundEffect);
 }
 
 void Model::addInput(int buttonValue)
@@ -66,9 +68,9 @@ void Model::addInput(int buttonValue)
 
     // Emit sound for button pressed
     if (buttonValue == 1)
-        emit playButton1Signal(soundEffect, audioOutput);
+        emit playButton1Signal(soundEffect);
     else
-        emit playButton0Signal(soundEffect, audioOutput);
+        emit playButton0Signal(soundEffect);
 
     // Check that the input is valid
     bool isInputValid = validateInputSequence();
@@ -77,7 +79,7 @@ void Model::addInput(int buttonValue)
     if (!isInputValid)
     {
         inputSequence.clear();
-        emit playerLostSignal(soundEffect, audioOutput);
+        emit playerLostSignal(soundEffect);
     }
 
     // If the player is done inputing for the current round's length
@@ -89,14 +91,14 @@ void Model::addInput(int buttonValue)
             inputSequence.clear();
             speed = speed - 0.05;
             emit disableInputButtonsSignal();
-            QTimer::singleShot(1000, this, [this]() { emit playSequenceSignal(sequence, speed, soundEffect, audioOutput); });
+            QTimer::singleShot(1000, this, [this]() { emit playSequenceSignal(sequence, speed, soundEffect); });
         }
 
         // If end of game and input is valid
         else if (isInputValid)
         {
             inputSequence.clear();
-            emit playerWonSignal(soundEffect, audioOutput);
+            emit playerWonSignal(soundEffect);
         }
 
         // Increment progress at end of turn

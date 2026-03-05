@@ -3,7 +3,6 @@
 
 #include <QMainWindow>
 #include "model.h"
-#include <QDebug>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -14,6 +13,10 @@ QT_END_NAMESPACE
 /**
  * @brief The MainWindow class outlines the View components and handles connections
  * between the View and the Model
+ *
+ * @authors Gabriela Rubio and Adlyn Holmes
+ * @date 3/4/2026
+ * Assignment 6: Simon Game
  */
 class MainWindow : public QMainWindow
 {
@@ -45,39 +48,34 @@ public slots:
      * @param sequence the sequence of button alternations (between 0 and 1, each corresponding to a button)
      * @param speed the speed to increase the button flashes by
      * @param soundEffect the QmediaPlayer object to play the sound effect
-     * @param audioOutput the QAudioOutput object to play the sound effect
      */
-    void displaySequence(std::vector<int> sequence, double speed, QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
+    void displaySequence(std::vector<int> sequence, double speed, QMediaPlayer* soundEffect);
 
     /**
      * @brief showPlayerLost Shows the screen and plays the sound according to the player
      * losing the game
      * @param soundEffect the QmediaPlayer object to play the sound effect
-     * @param audioOutput the QAudioOutput object to play the sound effect
      */
-    void showPlayerLost(QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
+    void showPlayerLost(QMediaPlayer* soundEffect);
 
     /**
      * @brief shpwPlayerWon Shows the screen and plays the sound according to the player
      * winning the game
      * @param soundEffect the QmediaPlayer object to play the sound effect
-     * @param audioOutput the QAudioOutput object to play the sound effect
      */
-    void showPlayerWon(QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
+    void showPlayerWon(QMediaPlayer* soundEffect);
 
     /**
      * @brief playButton0Sound plays the sound for button 0 when pressed
      * @param soundEffect the QmediaPlayer object to play the sound effect
-     * @param audioOutput the QAudioOutput object to play the sound effect
      */
-    void playButton0Sound(QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
+    void playButton0Sound(QMediaPlayer* soundEffect);
 
     /**
      * @brief playButton1Sound plays the sound for button 1 when pressed
      * @param soundEffect the QmediaPlayer object to play the sound effect
-     * @param audioOutput the QAudioOutput object to play the sound effect
      */
-    void playButton1Sound(QMediaPlayer* soundEffect, QAudioOutput* audioOutput);
+    void playButton1Sound(QMediaPlayer* soundEffect);
 
     /**
      * @brief disableInputButtons disables the input buttons when the signal is emitted
